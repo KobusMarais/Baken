@@ -1,0 +1,127 @@
+/* Design tokens — ui-ux.md §2. Values taken verbatim from baken-ui-mockup.html's :root;
+   do not hard-code these hexes in components. */
+:root {
+  --bg-page: #EAEEE3;
+  --bg-card: #FBFAF5;
+  --forest: #2E4A3B;
+  --forest-deep: #1B2C22;
+  --sky: #5B93B8;
+  --sky-pale: #DCEAF0;
+  --stone: #A9895F;
+  --stone-pale: #EDE3D3;
+  --gold: #D3941F;
+  --gold-pale: #F7E7C6;
+  --ink: #1C2620;
+  --ink-soft: #5E6A62;
+  --line: #E1E0D4;
+  --error: #B5502E;
+  --error-pale: #F3DFD4;
+  --success: #3E7A52;
+
+  --font-display: 'Zilla Slab', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius: 16px;
+  --radius-pill: 999px;
+  --radius-input: 12px;
+
+  --shadow-soft: 0 2px 10px rgba(28, 38, 32, .06);
+  --shadow-raised: 0 6px 20px rgba(46, 74, 59, .28);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--forest-deep);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-body);
+}
+
+#app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Shared admin form controls (ui-ux.md §4 "Text input / select") — mirrors
+   TextField.vue's look for the select/textarea inputs that component doesn't cover. */
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.admin-input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.admin-input:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 1px;
+}
+
+.admin-input--error {
+  border-color: var(--error);
+}
+
+.admin-field-error {
+  font-size: 12px;
+  color: var(--error);
+}

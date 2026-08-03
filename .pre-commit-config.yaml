@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: pytest-unit
+        name: pytest (unit tests)
+        entry: backend/.venv/bin/pytest backend/tests/unit
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+      - id: vitest-unit
+        name: vitest (frontend unit tests)
+        entry: bash -c 'cd frontend && npm test'
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

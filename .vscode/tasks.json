@@ -1,0 +1,129 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DB: Start (docker)",
+      "type": "shell",
+      "command": "docker start baken-postgres || docker run -d --name baken-postgres -p 5433:5432 -e POSTGRES_USER=baken -e POSTGRES_PASSWORD=baken -e POSTGRES_DB=baken postgres:14",
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Install deps",
+      "type": "shell",
+      "command": "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirements-dev.txt",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Migrate (alembic upgrade head)",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/.venv/bin/python -m alembic upgrade head",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "dependsOn": ["DB: Start (docker)"],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Seed DB",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/.venv/bin/python seed.py",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "dependsOn": ["Backend: Migrate (alembic upgrade head)"],
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Run dev server",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/.venv/bin/python -m uvicorn app.main:app --reload",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "dependsOn": ["DB: Start (docker)"],
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "run-app" },
+      "problemMatcher": {
+        "owner": "backend",
+        "pattern": { "regexp": "^never-matches-anything$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": "Application startup complete|Uvicorn running on"
+        }
+      }
+    },
+    {
+      "label": "Backend: Run tests",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/.venv/bin/pytest -q",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: Install deps",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: Run dev server",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "run-app" },
+      "problemMatcher": {
+        "owner": "frontend",
+        "pattern": { "regexp": "^never-matches-anything$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": "ready in|Local:"
+        }
+      }
+    },
+    {
+      "label": "Frontend: Run tests",
+      "type": "shell",
+      "command": "npm test",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: Build",
+      "type": "shell",
+      "command": "npm run build",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Setup: First-time (DB + migrate + seed + install deps)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "DB: Start (docker)",
+        "Backend: Install deps",
+        "Backend: Migrate (alembic upgrade head)",
+        "Backend: Seed DB",
+        "Frontend: Install deps"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Run App (backend + frontend)",
+      "dependsOn": ["Backend: Run dev server", "Frontend: Run dev server"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test All (backend + frontend)",
+      "dependsOn": ["Backend: Run tests", "Frontend: Run tests"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}

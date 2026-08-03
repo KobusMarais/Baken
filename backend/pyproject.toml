@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+# app.db's engine/async_session_maker are module-level singletons created once at import
+# time, bound to whichever event loop exists then. pytest-asyncio's default is a new loop
+# per test function; reusing that pool from a different loop breaks asyncpg ("another
+# operation is in progress"). Session-scoped loops match the engine's actual lifetime.
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
