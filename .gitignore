@@ -27,3 +27,7 @@ frontend/blob-report/
 # Logs
 *.log
 npm-debug.log*
+
+# Local-only tooling (machine-specific Claude permissions; generated analysis cache)
+.claude/settings.local.json
+.ua/

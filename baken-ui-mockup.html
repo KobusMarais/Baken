@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baken — UI Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-page:#EAEEE3;
+    --bg-card:#FBFAF5;
+    --forest:#2E4A3B;
+    --forest-deep:#1B2C22;
+    --sky:#5B93B8;
+    --sky-pale:#DCEAF0;
+    --stone:#A9895F;
+    --stone-pale:#EDE3D3;
+    --gold:#D3941F;
+    --gold-pale:#F7E7C6;
+    --ink:#1C2620;
+    --ink-soft:#5E6A62;
+    --line:#E1E0D4;
+    --error:#B5502E;
+    --error-pale:#F3DFD4;
+    --success:#3E7A52;
+    --font-display:'Zilla Slab', Georgia, serif;
+    --font-body:'Inter', -apple-system, sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --radius:16px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg-page);
+    font-family:var(--font-body);
+    color:var(--ink);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:100vh;
+    padding:36px 16px 60px;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(91,147,184,0.07), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(211,148,31,0.06), transparent 40%);
+  }
+
+  /* ---------- Page chrome (outside the phone) ---------- */
+  .page-header{
+    text-align:center;
+    max-width:420px;
+    margin-bottom:22px;
+  }
+  .page-header .eyebrow{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--stone);
+    font-weight:600;
+  }
+  .page-header h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:28px;
+    color:var(--forest-deep);
+    margin:6px 0 8px;
+    letter-spacing:-0.01em;
+  }
+  .page-header p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+
+  .mode-switch{
+    display:flex;
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px;
+    margin-bottom:26px;
+    box-shadow:0 1px 2px rgba(28,38,32,0.05);
+  }
+  .mode-switch button{
+    font-family:var(--font-body);
+    font-size:12px;
+    font-weight:600;
+    padding:8px 13px;
+    border:none;
+    background:transparent;
+    color:var(--ink-soft);
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .mode-switch button.active{
+    background:var(--forest);
+    color:#fff;
+  }
+
+  /* ---------- Phone frame ---------- */
+  .device{
+    width:375px;
+    height:780px;
+    background:var(--forest-deep);
+    border-radius:44px;
+    padding:12px;
+    box-shadow:0 30px 60px -20px rgba(27,44,34,0.45), 0 8px 20px rgba(27,44,34,0.15);
+    position:relative;
+  }
+  .screen{
+    width:100%;
+    height:100%;
+    background:var(--bg-page);
+    border-radius:32px;
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+  .notch{
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    width:120px; height:26px;
+    background:var(--forest-deep);
+    border-radius:0 0 16px 16px;
+    z-index:50;
+  }
+  .status-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 22px 4px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    font-weight:600;
+    color:var(--ink);
+    flex-shrink:0;
+  }
+  .status-bar.on-hero{ color:#fff; }
+
+  .content{
+    flex:1;
+    overflow-y:auto;
+    -ms-overflow-style:none;
+    scrollbar-width:none;
+  }
+  .content::-webkit-scrollbar{display:none;}
+
+  .tab-panel{ display:none; animation:fadeIn .35s ease; }
+  .tab-panel.active{ display:block; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- Bottom nav ---------- */
+  .bottom-nav{
+    flex-shrink:0;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-around;
+    padding:8px 10px 18px;
+    background:var(--bg-card);
+    border-top:1px solid var(--line);
+    position:relative;
+    z-index:20;
+  }
+  .nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    font-family:var(--font-body);
+    font-size:10.5px;
+    font-weight:600;
+    cursor:pointer;
+    padding:6px 8px;
+    width:64px;
+  }
+  .nav-item svg{ width:20px; height:20px; }
+  .nav-item.active{ color:var(--forest); }
+  .nav-item.tag-cta{
+    width:56px; height:56px;
+    background:var(--forest);
+    border-radius:50%;
+    align-items:center;
+    justify-content:center;
+    margin-top:-26px;
+    box-shadow:0 8px 16px -4px rgba(46,74,59,0.55);
+    color:#fff;
+    padding:0;
+  }
+  .nav-item.tag-cta svg{ width:24px; height:24px; }
+  .nav-item.tag-cta span{ display:none; }
+
+  /* ---------- Hero (peak scene) ---------- */
+  .hero{
+    position:relative;
+    height:216px;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .hero-topbar{
+    position:absolute; top:0; left:0; right:0;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:38px 18px 0;
+    z-index:10;
+  }
+  .wordmark{
+    display:flex; align-items:center; gap:7px;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:17px;
+    color:#fff;
+    letter-spacing:0.01em;
+  }
+  .wordmark svg{ width:18px; height:18px; }
+  .gear-btn{
+    width:30px; height:30px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.18);
+    border:1px solid rgba(255,255,255,0.35);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+  .gear-btn svg{ width:15px; height:15px; stroke:#fff; }
+  .hero-greeting{
+    position:absolute; left:18px; bottom:16px; z-index:10;
+    color:#fff;
+  }
+  .hero-greeting .hi{ font-size:12px; opacity:0.85; font-weight:500; }
+  .hero-greeting .name{ font-family:var(--font-display); font-size:21px; font-weight:700; margin-top:1px; }
+
+  /* ---------- Cards / shared bits ---------- */
+  .section{ padding:16px 18px 4px; }
+  .eyebrow-label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    position:relative;
+    overflow:hidden;
+  }
+  .contour-wash{
+    position:absolute; inset:0;
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .badge{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:var(--font-mono);
+    font-size:10px; font-weight:600;
+    letter-spacing:0.04em;
+    padding:4px 9px;
+    border-radius:999px;
+  }
+  .badge.type-single{ background:var(--sky-pale); color:#2E5A73; }
+  .badge.type-segment{ background:var(--gold-pale); color:#8A5F0E; }
+
+  .mission-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:19px;
+    color:var(--forest-deep);
+    margin:10px 0 6px;
+    line-height:1.2;
+    position:relative;
+  }
+  .mission-riddle{
+    font-size:13.5px;
+    color:var(--ink);
+    line-height:1.55;
+    font-style:italic;
+    position:relative;
+    border-left:2px solid var(--stone);
+    padding-left:11px;
+  }
+  .mission-meta{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:14px;
+    position:relative;
+  }
+  .bonus-tag{
+    font-family:var(--font-mono);
+    font-size:11px; font-weight:600;
+    color:var(--gold);
+  }
+
+  .stat-row{ display:flex; gap:10px; margin-top:14px; }
+  .stat-chip{
+    flex:1;
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:11px 12px;
+  }
+  .stat-chip .val{ font-family:var(--font-mono); font-size:17px; font-weight:600; color:var(--forest-deep); }
+  .stat-chip .lab{ font-size:10.5px; color:var(--ink-soft); margin-top:2px; }
+
+  .cta-btn{
+    display:block; width:100%;
+    background:var(--forest);
+    color:#fff;
+    border:none;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14px;
+    padding:13px;
+    border-radius:12px;
+    margin-top:16px;
+    cursor:pointer;
+    text-align:center;
+  }
+
+  /* ---------- Tag screen ---------- */
+  .tag-screen{
+    display:flex; flex-direction:column; align-items:center;
+    padding:30px 22px;
+    text-align:center;
+  }
+  .tag-head h2{
+    font-family:var(--font-display);
+    font-size:21px; font-weight:700;
+    color:var(--forest-deep);
+  }
+  .gps-status{
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:10px;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--ink-soft);
+  }
+  .gps-dot{ width:7px; height:7px; border-radius:50%; background:var(--success); }
+
+  .tag-ring{
+    width:190px; height:190px;
+    border-radius:50%;
+    margin:36px 0 26px;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255,255,255,0.5), transparent 55%),
+      linear-gradient(160deg, var(--forest) 0%, var(--forest-deep) 100%);
+    box-shadow:0 16px 32px -10px rgba(46,74,59,0.5), inset 0 2px 6px rgba(255,255,255,0.15);
+    cursor:pointer;
+    border:none;
+    transition:transform .15s ease;
+  }
+  .tag-ring:active{ transform:scale(0.96); }
+  .tag-ring svg{ width:64px; height:64px; }
+  .tag-ring .tag-word{
+    position:absolute;
+    margin-top:96px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    color:#fff;
+    text-transform:uppercase;
+    opacity:0.85;
+  }
+
+  .tag-hint{ font-size:12.5px; color:var(--ink-soft); max-width:250px; line-height:1.5; }
+
+  .result-card{
+    width:100%;
+    border-radius:var(--radius);
+    padding:20px 18px;
+    margin-top:8px;
+    text-align:left;
+    display:none;
+    animation:fadeIn .3s ease;
+  }
+  .result-card.show{ display:block; }
+  .result-card.success{ background:#EAF3EC; border:1px solid #C6E0CE; }
+  .result-card.error{ background:var(--error-pale); border:1px solid #E3BFA9; }
+  .result-icon{ width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:10px; }
+  .result-card.success .result-icon{ background:var(--success); }
+  .result-card.error .result-icon{ background:var(--error); }
+  .result-icon svg{ width:17px; height:17px; stroke:#fff; }
+  .result-title{ font-family:var(--font-display); font-weight:700; font-size:16.5px; color:var(--forest-deep); }
+  .result-card.error .result-title{ color:#7C3A20; }
+  .result-body{ font-size:12.5px; color:var(--ink-soft); margin-top:5px; line-height:1.5; }
+  .result-points{
+    display:flex; align-items:center; gap:8px;
+    margin-top:12px; padding-top:12px;
+    border-top:1px dashed rgba(28,38,32,0.15);
+  }
+  .result-points .pts{ font-family:var(--font-mono); font-weight:600; font-size:16px; color:var(--forest-deep); }
+  .sync-pill{
+    margin-left:auto;
+    font-family:var(--font-mono);
+    font-size:10px; font-weight:600;
+    padding:3px 8px;
+    border-radius:999px;
+    background:var(--sky-pale);
+    color:#2E5A73;
+  }
+  .demo-controls{
+    display:flex; gap:8px; margin-top:14px;
+  }
+  .demo-controls button{
+    flex:1;
+    font-family:var(--font-body);
+    font-size:11px; font-weight:600;
+    padding:8px;
+    border-radius:9px;
+    border:1px solid var(--line);
+    background:var(--bg-card);
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+
+  /* ---------- Leaderboard ---------- */
+  .segmented{
+    display:flex;
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:3px;
+    gap:3px;
+  }
+  .segmented button{
+    flex:1;
+    font-family:var(--font-body);
+    font-size:12px; font-weight:600;
+    padding:8px 4px;
+    border:none;
+    background:transparent;
+    color:var(--ink-soft);
+    border-radius:8px;
+    cursor:pointer;
+  }
+  .segmented button.active{ background:var(--forest); color:#fff; }
+
+  .lb-row{
+    display:flex; align-items:center; gap:11px;
+    padding:11px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  .lb-row:last-child{ border-bottom:none; }
+  .lb-row.you{
+    background:var(--sky-pale);
+    border-radius:11px;
+    padding:11px 10px;
+    border:1px solid #BFDCE8;
+    margin-top:6px;
+  }
+  .rank-badge{
+    width:26px; height:26px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:11.5px; font-weight:600;
+    flex-shrink:0;
+    color:var(--ink-soft);
+    background:var(--stone-pale);
+  }
+  .rank-badge.r1{ background:var(--gold); color:#fff; }
+  .rank-badge.r2{ background:#B9C4BC; color:#fff; }
+  .rank-badge.r3{ background:var(--stone); color:#fff; }
+  .lb-avatar{
+    width:32px; height:32px; border-radius:50%;
+    background:var(--forest);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-body); font-weight:600; font-size:12px;
+    flex-shrink:0;
+  }
+  .lb-name{ flex:1; font-size:13px; font-weight:600; color:var(--ink); }
+  .lb-name .tag-note{ display:block; font-size:10.5px; font-weight:400; color:var(--ink-soft); margin-top:1px; }
+  .lb-pts{ font-family:var(--font-mono); font-weight:600; font-size:13px; color:var(--forest-deep); }
+
+  /* ---------- Profile ---------- */
+  .profile-head{
+    display:flex; align-items:center; gap:12px;
+    padding:20px 18px 6px;
+  }
+  .profile-avatar{
+    width:52px; height:52px; border-radius:50%;
+    background:var(--forest);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-weight:700; font-size:19px;
+  }
+  .profile-head h2{ font-family:var(--font-display); font-size:19px; font-weight:700; color:var(--forest-deep); }
+  .profile-head p{ font-size:11.5px; color:var(--ink-soft); margin-top:2px; }
+
+  .list-item{
+    display:flex; align-items:center; gap:11px;
+    padding:10px 4px;
+    border-bottom:1px solid var(--line);
+  }
+  .list-item:last-child{ border-bottom:none; }
+  .list-icon{
+    width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .list-icon.synced{ background:#EAF3EC; }
+  .list-icon.pending{ background:var(--gold-pale); }
+  .list-icon svg{ width:14px; height:14px; }
+  .list-item .li-name{ flex:1; }
+  .list-item .li-name .lname{ font-size:13px; font-weight:600; color:var(--ink); }
+  .list-item .li-name .ltime{ font-size:10.5px; color:var(--ink-soft); margin-top:1px; font-family:var(--font-mono); }
+  .li-pts{ font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--ink-soft); }
+
+  .empty-note{
+    font-size:11.5px; color:var(--ink-soft);
+    padding:10px 4px;
+    font-style:italic;
+  }
+
+  /* ---------- Admin ---------- */
+  .admin-header{
+    padding:36px 18px 14px;
+    background:var(--forest);
+    color:#fff;
+    display:flex; align-items:center; gap:10px;
+  }
+  .back-btn{
+    width:28px; height:28px; border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; flex-shrink:0;
+  }
+  .back-btn svg{ width:14px; height:14px; stroke:#fff; }
+  .admin-header h2{ font-family:var(--font-display); font-size:18px; font-weight:700; }
+  .admin-header p{ font-size:11px; opacity:0.75; margin-top:1px; }
+
+  .field{ margin-bottom:16px; }
+  .field label{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:10.5px; font-weight:600;
+    letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .field input[type=text], .field input[type=password], .field input[type=email], .field textarea, .field select{
+    width:100%;
+    font-family:var(--font-body);
+    font-size:13.5px;
+    color:var(--ink);
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:11px 12px;
+    resize:none;
+  }
+  .field textarea{ height:64px; }
+  .type-toggle{ display:flex; gap:8px; }
+  .type-toggle button{
+    flex:1;
+    font-family:var(--font-body); font-size:12.5px; font-weight:600;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:var(--bg-card);
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .type-toggle button.active{ background:var(--forest); color:#fff; border-color:var(--forest); }
+  .field-row{ display:flex; gap:10px; }
+  .field-row .field{ flex:1; }
+
+  .preview-link{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    font-size:12px; font-weight:600;
+    color:var(--sky);
+    margin-top:6px;
+    cursor:pointer;
+    padding:8px;
+  }
+  .admin-subpanel{ display:none; }
+  .admin-subpanel.active{ display:block; animation:fadeIn .25s ease; }
+
+  /* ---------- Register ---------- */
+  .auth-intro{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.55;
+    text-align:left;
+    margin-bottom:18px;
+  }
+  .auth-footnote{
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:16px;
+  }
+  .auth-footnote a{
+    color:var(--sky);
+    font-weight:600;
+    text-decoration:none;
+  }
+  .cta-btn-secondary{
+    display:block; width:100%;
+    background:transparent;
+    color:var(--forest);
+    border:1.5px solid var(--forest);
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14px;
+    padding:11.5px;
+    border-radius:12px;
+    margin-top:10px;
+    cursor:pointer;
+    text-align:center;
+  }
+
+  /* ---------- Welcome ---------- */
+  .feature-list{ margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+  .feature-item{ display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--ink); font-weight:500; }
+  .feature-item .dot{ width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+</style>
+</head>
+<body>
+
+  <div class="page-header">
+    <div class="eyebrow">Baken · UI Concept</div>
+    <h1>Trail tagging, Outeniqua-style</h1>
+    <p>Mobile-first mockup — forest green, sky blue, sandstone &amp; a hint of gold, built around a recurring layered-ridge motif. Tap through the bottom nav to explore, or use the switch below to jump straight to the welcome screen or admin view.</p>
+  </div>
+
+  <div class="mode-switch" title="Review affordance only — not part of the real app. In the real app which screen you see is driven by login state and the is_admin flag, not a manual toggle.">
+    <button id="mode-welcome" class="active" onclick="setMode('welcome')">Welcome</button>
+    <button id="mode-user" onclick="setMode('user')">Runner view</button>
+    <button id="mode-admin" onclick="setMode('admin')">Admin view</button>
+  </div>
+  <p style="font-size:11px; color:var(--ink-soft); max-width:420px; text-align:center; margin:-18px 0 22px;">↑ Reviewer shortcut, not a real feature — the built app has no such switch.</p>
+
+  <div class="device">
+    <div class="notch"></div>
+    <div class="screen">
+
+      <!-- ============ WELCOME ============ -->
+      <div id="tab-welcome" class="tab-panel active">
+        <div style="background:linear-gradient(160deg, var(--forest) 0%, var(--forest-deep) 100%); padding:40px 18px 26px; flex-shrink:0;">
+          <div class="wordmark">
+            <svg viewBox="0 0 20 20" fill="none"><polygon points="10,2 2,16 18,16" fill="#fff" opacity="0.9"/><circle cx="10" cy="6.5" r="1.3" fill="#D3941F"/></svg>
+            BAKEN
+          </div>
+          <div style="font-family:var(--font-display); font-weight:700; font-size:24px; color:#fff; line-height:1.2; margin-top:14px;">Trail tagging,<br>gamified.</div>
+          <div style="font-size:12.5px; color:rgba(255,255,255,0.8); margin-top:8px; line-height:1.5;">For the local trail-running community</div>
+        </div>
+        <div class="section" style="padding-top:20px;">
+          <p style="font-size:13px; color:var(--ink-soft); line-height:1.6;">Baken turns the local trail network into a game. Each week brings a new riddle pointing to a peak, trailhead, or lookout you already run past — solve it, tag it, and score bonus points. Tag it alongside a friend and you both score more.</p>
+
+          <div class="feature-list">
+            <div class="feature-item"><span class="dot"></span> A new riddle-led mission every week</div>
+            <div class="feature-item"><span class="dot"></span> Bonus points for tagging with a friend</div>
+            <div class="feature-item"><span class="dot"></span> Captures GPS offline, syncs once you're back in signal</div>
+          </div>
+
+          <button class="cta-btn" onclick="setTab('register')">Create account</button>
+          <button class="cta-btn-secondary" onclick="setTab('login')">Log in</button>
+        </div>
+      </div>
+
+      <!-- ============ LOGIN ============ -->
+      <div id="tab-login" class="tab-panel">
+        <div class="section" style="padding-top:34px;">
+          <div class="eyebrow-label">Welcome back</div>
+          <h2 style="font-family:var(--font-display); font-size:21px; font-weight:700; color:var(--forest-deep); margin-bottom:10px;">Log in</h2>
+          <p class="auth-intro">Pick up where you left off — this week's mission, your tags, and the leaderboard.</p>
+
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="login-email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="login-pw" placeholder="••••••••">
+          </div>
+          <p style="text-align:right; font-size:11.5px; margin:-8px 0 16px;"><a href="#" style="color:var(--sky); font-weight:600; text-decoration:none;" onclick="return false;">Forgot password?</a></p>
+
+          <button class="cta-btn" onclick="doLogin()">Log in</button>
+
+          <div id="login-error" class="result-card error">
+            <div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <div class="result-title">Enter your email and password.</div>
+            <div class="result-body">Both fields are required to log in.</div>
+          </div>
+
+          <p class="auth-footnote">New here? <a href="#" onclick="setTab('register'); return false;">Create an account</a></p>
+        </div>
+      </div>
+
+      <!-- ============ REGISTER ============ -->
+      <div id="tab-register" class="tab-panel">
+        <div class="section" style="padding-top:34px;">
+          <div class="eyebrow-label">Create account</div>
+          <h2 style="font-family:var(--font-display); font-size:21px; font-weight:700; color:var(--forest-deep); margin-bottom:10px;">Join Baken</h2>
+          <p class="auth-intro">Standard runner account — tag locations, view the weekly mission, check the leaderboard. Takes a minute.</p>
+
+          <div class="field">
+            <label>Display name</label>
+            <input type="text" placeholder="e.g. Kobus Marais">
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="reg-pw" placeholder="••••••••">
+          </div>
+          <div class="field">
+            <label>Confirm password</label>
+            <input type="password" id="reg-pw-confirm" placeholder="••••••••">
+          </div>
+
+          <button class="cta-btn" onclick="doRegister()">Create account</button>
+
+          <div id="register-error" class="result-card error">
+            <div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <div class="result-title">Passwords don't match.</div>
+            <div class="result-body">Double-check both password fields and try again.</div>
+          </div>
+
+          <p class="auth-footnote">Already have an account? <a href="#" onclick="setTab('login'); return false;">Log in</a></p>
+        </div>
+      </div>
+
+      <!-- ============ HOME ============ -->
+      <div id="tab-home" class="tab-panel">
+        <div class="hero">
+          <svg viewBox="0 0 375 216" width="100%" height="216" preserveAspectRatio="xMidYMid slice" style="position:absolute; top:0; left:0;">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5B93B8"/>
+                <stop offset="100%" stop-color="#BFD9E4"/>
+              </linearGradient>
+              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4A7C97"/>
+                <stop offset="100%" stop-color="#7DAFC4"/>
+              </linearGradient>
+            </defs>
+            <rect width="375" height="216" fill="url(#skyGrad)"/>
+            <!-- clouds -->
+            <g fill="#ffffff" opacity="0.85">
+              <ellipse cx="70" cy="46" rx="34" ry="12"/>
+              <ellipse cx="95" cy="40" rx="24" ry="10"/>
+              <ellipse cx="280" cy="60" rx="30" ry="10"/>
+              <ellipse cx="305" cy="54" rx="20" ry="8"/>
+            </g>
+            <!-- distant ridge -->
+            <path d="M0,150 L40,120 L90,140 L140,100 L190,130 L230,105 L280,135 L330,115 L375,140 L375,216 L0,216 Z" fill="#8FAFAE" opacity="0.75"/>
+            <!-- mid ridge -->
+            <path d="M0,175 L50,140 L100,165 L160,120 L210,155 L260,130 L310,160 L375,150 L375,216 L0,216 Z" fill="#4F7259"/>
+            <!-- exposed rock on mid peak -->
+            <polygon points="150,124 160,120 172,135 158,132" fill="#B08A5D" opacity="0.9"/>
+            <!-- front ridge -->
+            <path d="M0,200 L60,170 L120,195 L180,155 L230,190 L290,168 L375,185 L375,216 L0,216 Z" fill="#2E4A3B"/>
+            <!-- water glint -->
+            <rect x="0" y="204" width="375" height="12" fill="url(#waterGrad)" opacity="0.55"/>
+            <rect x="40" y="206" width="60" height="2" fill="#ffffff" opacity="0.4"/>
+            <!-- trig beacon marker on front peak -->
+            <g transform="translate(178,148)">
+              <polygon points="0,0 -4,10 4,10" fill="#EDE3D3" stroke="#1B2C22" stroke-width="0.6"/>
+              <circle cx="0" cy="-2" r="1.4" fill="#D3941F"/>
+            </g>
+          </svg>
+          <div class="hero-topbar">
+            <div class="wordmark">
+              <svg viewBox="0 0 20 20" fill="none"><polygon points="10,2 2,16 18,16" fill="#fff" opacity="0.9"/><circle cx="10" cy="6.5" r="1.3" fill="#D3941F"/></svg>
+              BAKEN
+            </div>
+            <div class="gear-btn" onclick="goAdminConfig()" title="Admin only">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+          </div>
+          <div class="hero-greeting">
+            <div class="hi">Welcome back</div>
+            <div class="name">Kobus</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="eyebrow-label">This week's baken</div>
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <span class="badge type-segment">Segment</span>
+              <span class="bonus-tag">+120 pts bonus</span>
+            </div>
+            <div class="mission-title">The Ridge that Watches Over George</div>
+            <div class="mission-riddle">"Start where the fynbos gives way to gravel, and finish where the town first comes into view. Two markers, one line — walk it within a day."</div>
+            <div class="mission-meta">
+              <span style="font-size:11px; color:var(--ink-soft); font-family:var(--font-mono);">Ends Sun 23:59</span>
+              <span style="font-size:11px; color:var(--forest); font-weight:600;">12 runners tagged in →</span>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-chip"><div class="val">30</div><div class="lab">pts this week</div></div>
+            <div class="stat-chip"><div class="val">#4</div><div class="lab">weekly rank</div></div>
+            <div class="stat-chip"><div class="val">18</div><div class="lab">locations tagged</div></div>
+          </div>
+
+          <button class="cta-btn" onclick="setTab('tag')">Tag a location →</button>
+        </div>
+      </div>
+
+      <!-- ============ TAG ============ -->
+      <div id="tab-tag" class="tab-panel">
+        <div class="tag-screen">
+          <div class="tag-head">
+            <h2>Plant your beacon</h2>
+            <div class="gps-status"><span class="gps-dot"></span> GPS locked · ±6m accuracy</div>
+          </div>
+
+          <button class="tag-ring" onclick="doTag('success')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12,3 3,19 21,19" fill="rgba(255,255,255,0.15)"/>
+              <circle cx="12" cy="8.5" r="1.1" fill="#D3941F" stroke="none"/>
+            </svg>
+            <span class="tag-word">Tap to tag</span>
+          </button>
+
+          <p class="tag-hint">Captures your GPS position and the current time — works even with no signal. Checked against a 100m radius.</p>
+
+          <div id="result-success" class="result-card success">
+            <div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="result-title">Beacon planted.</div>
+            <div class="result-body">Matched: <strong>Cradock Pass Beacon</strong>, one end of this week's segment mission. Tag <strong>Saasveld Trailhead</strong> within 24h to unlock the segment bonus.</div>
+            <div class="result-points">
+              <span class="pts">+15 pts</span>
+              <span style="font-size:11px; color:var(--ink-soft);">(base — segment bonus unlocks once both ends are tagged)</span>
+              <span class="sync-pill">Synced</span>
+            </div>
+          </div>
+
+          <div id="result-error" class="result-card error">
+            <div class="result-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <div class="result-title">No beacon here.</div>
+            <div class="result-body">You're roughly 340m from the nearest tracked location. Move closer and tap again.</div>
+          </div>
+
+          <div class="demo-controls" title="Review affordance only — not part of the real app. The real Tag button always attempts a genuine GPS read; these two buttons exist purely so this static mockup can be clicked through without real hardware.">
+            <button onclick="doTag('success')">Simulate success</button>
+            <button onclick="doTag('error')">Simulate no match</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ LEADERBOARD ============ -->
+      <div id="tab-board" class="tab-panel">
+        <div class="section" style="padding-top:34px;">
+          <div class="eyebrow-label">Leaderboard</div>
+          <div class="segmented">
+            <button class="active" onclick="setLb(this,'week')">This week</button>
+            <button onclick="setLb(this,'last')">Last week</button>
+            <button onclick="setLb(this,'all')">All-time</button>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div class="lb-row"><div class="rank-badge r1">1</div><div class="lb-avatar">RS</div><div class="lb-name">Riaan Steyn</div><div class="lb-pts">410</div></div>
+            <div class="lb-row"><div class="rank-badge r2">2</div><div class="lb-avatar">ME</div><div class="lb-name">Marizanne Els</div><div class="lb-pts">365</div></div>
+            <div class="lb-row"><div class="rank-badge r3">3</div><div class="lb-avatar">JV</div><div class="lb-name">Jaco Venter</div><div class="lb-pts">290</div></div>
+            <div class="lb-row"><div class="rank-badge">4</div><div class="lb-avatar">TB</div><div class="lb-name">Tiaan Botha</div><div class="lb-pts">205</div></div>
+            <div class="lb-row"><div class="rank-badge">5</div><div class="lb-avatar">LC</div><div class="lb-name">Lene Coetzee</div><div class="lb-pts">180</div></div>
+            <div class="lb-row"><div class="rank-badge">6</div><div class="lb-avatar">DP</div><div class="lb-name">Dirk Pretorius</div><div class="lb-pts">140</div></div>
+            <div class="lb-row you"><div class="rank-badge">14</div><div class="lb-avatar" style="background:var(--sky);">K</div><div class="lb-name">Kobus <span class="tag-note">You</span></div><div class="lb-pts">30</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ PROFILE ============ -->
+      <div id="tab-profile" class="tab-panel">
+        <div class="profile-head">
+          <div class="profile-avatar">K</div>
+          <div>
+            <h2>Kobus</h2>
+            <p>Member since Jul 2026 · 18 locations tagged</p>
+          </div>
+        </div>
+        <div class="section">
+          <div class="stat-row">
+            <div class="stat-chip"><div class="val">30</div><div class="lab">this week</div></div>
+            <div class="stat-chip"><div class="val">640</div><div class="lab">all-time pts</div></div>
+            <div class="stat-chip"><div class="val">#14</div><div class="lab">rank</div></div>
+          </div>
+
+          <div class="eyebrow-label" style="margin-top:22px;">Synced</div>
+          <div class="card">
+            <div class="list-item">
+              <div class="list-icon synced"><svg viewBox="0 0 24 24" fill="none" stroke="#3E7A52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="li-name"><div class="lname">Cradock Pass Beacon</div><div class="ltime">Today · 09:14</div></div>
+              <div class="li-pts">+150</div>
+            </div>
+            <div class="list-item">
+              <div class="list-icon synced"><svg viewBox="0 0 24 24" fill="none" stroke="#3E7A52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="li-name"><div class="lname">Saasveld Trailhead</div><div class="ltime">Today · 08:02</div></div>
+              <div class="li-pts">+15</div>
+            </div>
+            <div class="list-item">
+              <div class="list-icon synced"><svg viewBox="0 0 24 24" fill="none" stroke="#3E7A52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="li-name"><div class="lname">Montagu Pass Lookout</div><div class="ltime">Sat · 16:40</div></div>
+              <div class="li-pts">+15</div>
+            </div>
+          </div>
+
+          <div class="eyebrow-label" style="margin-top:18px;">Pending sync</div>
+          <div class="card">
+            <div class="list-item">
+              <div class="list-icon pending"><svg viewBox="0 0 24 24" fill="none" stroke="#8A5F0E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
+              <div class="li-name"><div class="lname">Outeniqua Ridge Point</div><div class="ltime">Captured 07:41 · queued</div></div>
+              <div class="li-pts">—</div>
+            </div>
+            <p class="empty-note">Will upload once you're back in signal.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ ADMIN CONFIG ============ -->
+      <div id="tab-admin" class="tab-panel">
+        <div class="admin-header">
+          <div class="back-btn" onclick="setTab('home')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
+          <div>
+            <h2>Admin</h2>
+            <p>Admin only · Week of 14 Jul</p>
+          </div>
+        </div>
+        <div class="section" style="padding-top:18px; padding-bottom:0;">
+          <div class="segmented">
+            <button class="active" data-admin-panel="mission" onclick="setAdminPanel(this,'mission')">Mission</button>
+            <button data-admin-panel="locations" onclick="setAdminPanel(this,'locations')">Locations</button>
+            <button data-admin-panel="scoring" onclick="setAdminPanel(this,'scoring')">Scoring</button>
+          </div>
+        </div>
+
+        <!-- ---- Mission sub-panel ---- -->
+        <div id="admin-panel-mission" class="admin-subpanel active">
+          <div class="section" style="padding-top:18px;">
+            <div class="field">
+              <label>Week</label>
+              <select><option>Mon 14 Jul (current)</option><option>Mon 21 Jul (upcoming, unset)</option></select>
+            </div>
+            <div class="field">
+              <label>Mission title</label>
+              <input type="text" value="The Ridge that Watches Over George">
+            </div>
+            <div class="field">
+              <label>Mission type</label>
+              <div class="type-toggle">
+                <button>Single location</button>
+                <button class="active">Segment</button>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Location A</label>
+                <select><option>Saasveld Trailhead</option></select>
+              </div>
+              <div class="field">
+                <label>Location B</label>
+                <select><option>Cradock Pass Beacon</option></select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Riddle / clue text</label>
+              <textarea>Start where the fynbos gives way to gravel, and finish where the town first comes into view. Two markers, one line — walk it within a day.</textarea>
+            </div>
+            <button class="cta-btn">Save mission</button>
+            <div class="preview-link" onclick="setMode('user')">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Preview as runner
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- Locations sub-panel ---- -->
+        <div id="admin-panel-locations" class="admin-subpanel">
+          <div class="section" style="padding-top:18px;">
+            <div class="eyebrow-label">Predefined locations</div>
+            <div class="card">
+              <div class="list-item">
+                <div class="li-name"><div class="lname">Cradock Pass Beacon <span class="badge type-single" style="margin-left:4px;">peak</span></div><div class="ltime">-33.9560, 22.5100 · 1370m</div></div>
+                <div class="li-pts" style="color:var(--success);">Active</div>
+              </div>
+              <div class="list-item">
+                <div class="li-name"><div class="lname">Saasveld Trailhead <span class="badge type-segment" style="margin-left:4px;">trailhead</span></div><div class="ltime">-33.9430, 22.5765</div></div>
+                <div class="li-pts" style="color:var(--success);">Active</div>
+              </div>
+              <div class="list-item">
+                <div class="li-name"><div class="lname">Old Fire Lookout <span class="badge" style="margin-left:4px; background:var(--stone-pale); color:var(--ink-soft);">other</span></div><div class="ltime">-33.9700, 22.4600</div></div>
+                <div class="li-pts" style="color:var(--ink-soft);">Inactive</div>
+              </div>
+            </div>
+            <p class="empty-note">Inactive locations stay out of new tagging and the public location list, but past tags against them are untouched — locations are never deleted, only deactivated.</p>
+
+            <div class="eyebrow-label" style="margin-top:20px;">Add a location</div>
+            <div class="field">
+              <label>Name</label>
+              <input type="text" placeholder="e.g. Montagu Pass Lookout">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Type</label>
+                <select><option>peak</option><option>trailhead</option><option>other</option></select>
+              </div>
+              <div class="field">
+                <label>Range</label>
+                <input type="text" placeholder="Outeniqua">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Latitude</label>
+                <input type="text" placeholder="-33.9700">
+              </div>
+              <div class="field">
+                <label>Longitude</label>
+                <input type="text" placeholder="22.4600">
+              </div>
+            </div>
+            <div class="field">
+              <label>Elevation (m, optional)</label>
+              <input type="text" placeholder="e.g. 1180">
+            </div>
+            <button class="cta-btn">Save location</button>
+          </div>
+        </div>
+
+        <!-- ---- Scoring sub-panel ---- -->
+        <div id="admin-panel-scoring" class="admin-subpanel">
+          <div class="section" style="padding-top:18px;">
+            <div class="eyebrow-label">Currently effective · since Mon 3 Mar</div>
+            <div class="stat-row">
+              <div class="stat-chip"><div class="val">15</div><div class="lab">base points</div></div>
+              <div class="stat-chip"><div class="val">×10</div><div class="lab">riddle multiplier</div></div>
+              <div class="stat-chip"><div class="val">40</div><div class="lab">together bonus</div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-chip"><div class="val">120</div><div class="lab">segment bonus</div></div>
+            </div>
+            <p class="empty-note">Tags already scored keep whatever values were effective when they were captured — saving below adds a new version, it never rewrites past scores.</p>
+
+            <div class="eyebrow-label" style="margin-top:20px;">Add new version</div>
+            <div class="field-row">
+              <div class="field">
+                <label>Base points</label>
+                <input type="text" value="15">
+              </div>
+              <div class="field">
+                <label>Riddle multiplier</label>
+                <input type="text" value="10">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Together bonus</label>
+                <input type="text" value="40">
+              </div>
+              <div class="field">
+                <label>Segment bonus</label>
+                <input type="text" value="120">
+              </div>
+            </div>
+            <div class="field">
+              <label>Effective from</label>
+              <input type="date">
+            </div>
+            <button class="cta-btn">Save new version</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ BOTTOM NAV ============ -->
+      <div class="bottom-nav" id="bottom-nav">
+        <button class="nav-item active" data-tab="home" onclick="setTab('home')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-tab="board" onclick="setTab('board')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+          <span>Rank</span>
+        </button>
+        <button class="nav-item tag-cta" data-tab="tag" onclick="setTab('tag')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,3 3,19 21,19"/></svg>
+          <span>Tag</span>
+        </button>
+        <button class="nav-item" data-tab="profile" onclick="setTab('profile')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profile</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  function setTab(name){
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    const btn = document.querySelector('.nav-item[data-tab="' + name + '"]');
+    if(btn) btn.classList.add('active');
+    const hideNavFor = ['admin', 'register', 'login', 'welcome'];
+    document.getElementById('bottom-nav').style.display = hideNavFor.includes(name) ? 'none' : 'flex';
+  }
+
+  function goAdminConfig(){
+    if(document.getElementById('mode-admin').classList.contains('active')){
+      setTab('admin');
+      document.querySelectorAll('.admin-subpanel').forEach(p => p.classList.remove('active'));
+      document.getElementById('admin-panel-mission').classList.add('active');
+      document.querySelectorAll('[data-admin-panel]').forEach(b => b.classList.remove('active'));
+      document.querySelector('[data-admin-panel="mission"]').classList.add('active');
+    }
+  }
+
+  function setAdminPanel(el, panel){
+    document.querySelectorAll('.admin-subpanel').forEach(p => p.classList.remove('active'));
+    document.getElementById('admin-panel-' + panel).classList.add('active');
+    document.querySelectorAll('[data-admin-panel]').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function setMode(mode){
+    const isAdmin = mode === 'admin';
+    const isWelcome = mode === 'welcome';
+    document.getElementById('mode-welcome').classList.toggle('active', isWelcome);
+    document.getElementById('mode-user').classList.toggle('active', mode === 'user');
+    document.getElementById('mode-admin').classList.toggle('active', isAdmin);
+    document.querySelector('.gear-btn').style.display = isAdmin ? 'flex' : 'none';
+    setTab(isWelcome ? 'welcome' : 'home');
+  }
+
+  function doTag(kind){
+    document.getElementById('result-success').classList.remove('show');
+    document.getElementById('result-error').classList.remove('show');
+    setTimeout(() => {
+      document.getElementById(kind === 'success' ? 'result-success' : 'result-error').classList.add('show');
+    }, 120);
+  }
+
+  function doRegister(){
+    const pw = document.getElementById('reg-pw').value;
+    const confirm = document.getElementById('reg-pw-confirm').value;
+    const errorCard = document.getElementById('register-error');
+    if(pw !== confirm){
+      errorCard.classList.add('show');
+      return;
+    }
+    errorCard.classList.remove('show');
+    setMode('user');
+  }
+
+  function doLogin(){
+    const email = document.getElementById('login-email').value.trim();
+    const pw = document.getElementById('login-pw').value;
+    const errorCard = document.getElementById('login-error');
+    if(!email || !pw){
+      errorCard.classList.add('show');
+      return;
+    }
+    errorCard.classList.remove('show');
+    setMode('user');
+  }
+
+  function setLb(el, range){
+    document.querySelectorAll('.segmented button').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // init
+  setMode('welcome');
+</script>
+
+</body>
+</html>

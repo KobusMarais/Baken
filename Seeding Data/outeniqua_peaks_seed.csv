@@ -1,0 +1,10 @@
+id,name,type,latitude,longitude,elevation_m,range,source,notes
+1,Vensterberg,peak,-33.8955547,22.3876023,1310,Outeniqua,OpenStreetMap (source=ngi),Trailhead at top of Outeniqua Pass; first peak on George 6 Peaks route
+2,Losberg,peak,-33.8910153,22.4142728,851,Outeniqua,OpenStreetMap (source=sagns),
+3,Keurberg/Keurkop,peak,-33.8708688,22.4211045,1211,Outeniqua,OpenStreetMap (name=Keurkop; way=Keurberg Trail),Locally known as both Keurberg and Keurkop -- same summit; alternate to Losberg on the 6 Peaks route
+4,George Peak,peak,-33.9119567,22.4626419,1337,Outeniqua,OpenStreetMap (source=sagns;ngi),
+5,Cradock Peak,peak,-33.8943440,22.4606420,1579,Outeniqua,OpenStreetMap (source=ngi),Highest peak in the Outeniqua range; OSM node flagged "approximate location" -- fine for 100m match radius but worth spot-checking on-site
+6,Tierkop,peak,-33.9177278,22.5144556,779,Outeniqua,OpenStreetMap (source=sagns),
+7,Groenkop,peak,-33.9220720,22.5443350,635,Outeniqua,georgetrails.org.za / georgefkt.co.za (trail finish point),LOWER CONFIDENCE -- not in OSM/SAGNS; coordinate is the published 6 Peaks FKT finish point rather than a surveyed summit node. Recommend verifying with a GPS reading on-site before relying on the 100m match radius
+8,Vandalens Peak,peak,-33.9172222,22.4788889,941,Outeniqua,OpenStreetMap (source=sagns),Some hiking sites cite ~911m; using official SAGNS elevation
+9,Melville Peak,peak,-33.8931500,22.5424926,1301,Outeniqua,OpenStreetMap,
